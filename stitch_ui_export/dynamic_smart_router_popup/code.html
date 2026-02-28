@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RupeeForge - Smart Router</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7f0df2",
+                        "background-light": "#f7f5f8",
+                        "background-dark": "#191022",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(38, 24, 52, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(127, 13, 242, 0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased min-h-screen flex flex-col overflow-hidden relative text-slate-900 dark:text-slate-100 selection:bg-primary selection:text-white">
+<!-- Background Elements for visual depth -->
+<div class="absolute top-0 left-0 w-full h-[50vh] bg-gradient-to-b from-primary/20 to-transparent pointer-events-none"></div>
+<div class="absolute bottom-40 -right-20 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Main Content Area (Background Context) -->
+<div aria-hidden="true" class="flex-1 overflow-y-auto pb-24 opacity-40 transition-opacity duration-300 pointer-events-none select-none">
+<!-- Header -->
+<div class="flex items-center justify-between p-4 pt-12">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">menu</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">notifications</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-gray-700 overflow-hidden border-2 border-primary/30">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="User profile avatar placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3m0Mrzvyo6ZvwXGpkGz5EmKxqEs7DcvvDx5wQKBn2BjwvSUymPjebi3539ESs2tIj4yduzrFlt3xqm-yhP5vdmIc80cmEBhhf_jSrrBkCa_4GntYhS-poo-17wPgkfH-9qe5gHerN2YgVc2BtMiHBKKVxIKhKgc2YsaWfA4U2uDyVSvbFu1hMDBvRi8PGAp-ms_hGRNS7xMnjI8FyKTev8AeH-Sblo0ibtu1dnawUBBX0Qg-oL_TuGWwZVF_XfaDzK51CyJcRWw"/>
+</div>
+</div>
+</div>
+<div class="px-4 mb-6">
+<h1 class="text-3xl font-bold mb-1">Good Evening,</h1>
+<p class="text-slate-400">Manage your programmable credits.</p>
+</div>
+<!-- Dashboard Widgets (Dummy Content) -->
+<div class="px-4 space-y-4">
+<!-- Credit Card Widget -->
+<div class="w-full aspect-[1.58] rounded-lg bg-gradient-to-br from-[#261834] to-[#1a1023] border border-[#362249] p-6 relative overflow-hidden group">
+<div class="absolute right-[-20%] top-[-20%] w-[60%] h-[150%] bg-primary/10 rotate-12 blur-2xl"></div>
+<div class="flex justify-between items-start mb-8 relative z-10">
+<span class="material-symbols-outlined text-3xl text-primary">contactless</span>
+<span class="text-lg font-bold tracking-widest text-slate-300">RupeeForge</span>
+</div>
+<div class="relative z-10">
+<p class="text-slate-400 text-sm mb-1">Total Balance</p>
+<p class="text-3xl font-bold text-white mb-4">₹ 1,24,500.00</p>
+<div class="flex justify-between items-end">
+<p class="text-slate-400 text-sm">**** **** **** 4582</p>
+<p class="text-slate-400 text-xs">Valid Thru 12/28</p>
+</div>
+</div>
+</div>
+<!-- Stats Row -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-[#261834] p-4 rounded-lg border border-[#362249]">
+<div class="w-8 h-8 rounded-full bg-green-500/20 text-green-400 flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-lg">arrow_downward</span>
+</div>
+<p class="text-slate-400 text-xs">Income</p>
+<p class="text-white font-bold">₹ 85,000</p>
+</div>
+<div class="bg-[#261834] p-4 rounded-lg border border-[#362249]">
+<div class="w-8 h-8 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-lg">arrow_upward</span>
+</div>
+<p class="text-slate-400 text-xs">Expense</p>
+<p class="text-white font-bold">₹ 32,450</p>
+</div>
+</div>
+</div>
+</div>
+<!-- MODAL OVERLAY -->
+<div class="absolute inset-0 z-50 flex items-end justify-center sm:items-center p-4 bg-black/60 backdrop-blur-sm transition-all duration-500">
+<!-- Modal Content -->
+<div class="w-full max-w-sm glass-panel rounded-lg p-1 relative overflow-hidden animate-[slideUp_0.4s_ease-out]">
+<!-- Decorative gradient blur inside modal -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-20 bg-primary/40 blur-[50px] pointer-events-none"></div>
+<div class="relative bg-background-dark/80 rounded-[calc(1rem-2px)] p-6 flex flex-col items-center text-center">
+<!-- Icon/Illustration -->
+<div class="w-16 h-16 rounded-full bg-gradient-to-tr from-primary to-purple-400 flex items-center justify-center mb-5 shadow-[0_0_20px_rgba(127,13,242,0.4)]">
+<span class="material-symbols-outlined text-white text-3xl">hub</span>
+</div>
+<h2 class="text-2xl font-bold text-white mb-2 leading-tight">Switch to e-Rupee?</h2>
+<p class="text-slate-300 text-sm mb-6 leading-relaxed">Instant Settlement + Save 1.5% on utilities. Optimize your spending automatically with the Smart Router.</p>
+<!-- Benefit Points -->
+<div class="w-full space-y-3 mb-8 text-left">
+<div class="flex items-center gap-3 p-3 rounded-lg bg-[#362249]/50 border border-[#362249]">
+<span class="material-symbols-outlined text-primary text-xl">bolt</span>
+<div>
+<p class="text-white text-sm font-semibold">Instant Settlement</p>
+<p class="text-xs text-slate-400">Zero latency processing</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-[#362249]/50 border border-[#362249]">
+<span class="material-symbols-outlined text-primary text-xl">savings</span>
+<div>
+<p class="text-white text-sm font-semibold">Save 1.5% More</p>
+<p class="text-xs text-slate-400">On utility payments</p>
+</div>
+</div>
+</div><div class="mt-4 flex items-center justify-center gap-2 py-1 px-3 rounded-full bg-primary/10 border border-primary/20">
+<span class="material-symbols-outlined text-primary text-sm">contactless</span>
+<span class="text-[10px] uppercase tracking-wider font-bold text-primary/80">Offline NFC ready</span>
+</div>
+<!-- Actions -->
+<div class="w-full flex flex-col gap-3">
+<button class="w-full py-4 bg-primary hover:bg-primary/90 active:scale-[0.98] transition-all rounded-full text-white font-bold text-base shadow-[0_8px_20px_0_rgba(127,13,242,0.4)] flex items-center justify-center gap-2">
+                        Enable Smart Router
+                        <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+<button class="w-full py-3 text-slate-400 hover:text-white text-sm font-medium transition-colors">
+                        Maybe Later
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation (Blurred/Inactive visually but structural anchor) -->
+<div class="absolute bottom-0 w-full z-40 blur-[2px] pointer-events-none border-t border-[#362249] bg-[#261834] px-4 pb-8 pt-2">
+<div class="flex gap-2">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-[#ad90cb]" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined text-2xl">home</span>
+</div>
+<p class="text-xs font-medium leading-normal tracking-[0.015em]">Home</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-[#ad90cb]" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined text-2xl">credit_card</span>
+</div>
+<p class="text-xs font-medium leading-normal tracking-[0.015em]">Cards</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-white relative" href="#">
+<!-- Active Indicator Blob -->
+<div class="absolute -top-10 w-12 h-12 bg-primary/40 blur-xl rounded-full"></div>
+<div class="flex h-8 items-center justify-center relative z-10 text-white">
+<span class="material-symbols-outlined text-2xl filled">bar_chart</span>
+</div>
+<p class="text-xs font-medium leading-normal tracking-[0.015em] text-white">Router</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-[#ad90cb]" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined text-2xl">person</span>
+</div>
+<p class="text-xs font-medium leading-normal tracking-[0.015em]">Profile</p>
+</a>
+</div>
+</div>
+<!-- Animation Keyframes -->
+<style>
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        /* Utility for filled material icons */
+        .material-symbols-outlined.filled {
+          font-variation-settings:
+          'FILL' 1,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24
+        }
+    </style>
+</body></html>

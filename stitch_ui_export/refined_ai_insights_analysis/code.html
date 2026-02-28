@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RupeeForge - AI Insights</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#7f0df2",
+              "primary-dark": "#5e0ba3",
+              "primary-light": "#9f4dff",
+              "background-light": "#f7f5f8",
+              "background-dark": "#191022",
+              "surface-dark": "#261834",
+              "surface-light": "#ffffff",
+              "text-main": "#ffffff",
+              "text-secondary": "#ad90cb",
+            },
+            fontFamily: {
+              display: ["Manrope", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "1rem",
+              lg: "1.5rem",
+              xl: "2rem",
+              "2xl": "3rem",
+              full: "9999px",
+            },
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Header -->
+<div class="sticky top-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10 px-4 pt-12 pb-4">
+<div class="flex items-center justify-between">
+<button class="flex h-10 w-10 items-center justify-center rounded-full hover:bg-primary/10 transition-colors text-slate-900 dark:text-white">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold">AI Insights</h1>
+<button class="flex h-10 w-10 items-center justify-center rounded-full hover:bg-primary/10 transition-colors text-slate-900 dark:text-white">
+<span class="material-symbols-outlined text-[24px]">calendar_today</span>
+</button>
+</div>
+</div>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto pb-24">
+<!-- Spending Overview -->
+<section class="px-6 pt-6">
+<h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mb-2">Spending Analysis</h2><div class="mt-4 flex flex-col gap-2">
+<button class="flex items-center justify-between w-full bg-primary/10 border border-primary/20 p-4 rounded-xl hover:bg-primary/20 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">picture_as_pdf</span>
+<div class="text-left">
+<p class="font-bold text-sm text-slate-900 dark:text-white">Generate Audit PDF</p>
+<p class="text-[10px] text-slate-500 dark:text-text-secondary italic">Includes GST &amp; tax reconciliation notes</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary">chevron_right</span>
+</button>
+</div>
+<div class="flex items-end gap-3 mb-8">
+<div>
+<p class="text-sm font-medium text-slate-500 dark:text-text-secondary">Total Spend (e₹)</p>
+<p class="text-4xl font-bold text-primary dark:text-primary-light">₹12,450</p>
+</div>
+<div class="bg-green-500/10 text-green-600 dark:text-green-400 px-2 py-1 rounded text-xs font-bold mb-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                    +12%
+                </div>
+</div>
+<!-- Chart Card -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl p-6 shadow-sm border border-slate-200 dark:border-primary/10">
+<div class="flex justify-between items-center mb-6">
+<p class="font-semibold text-slate-700 dark:text-white">Weekly Activity</p>
+<button class="text-xs font-medium text-primary bg-primary/10 px-3 py-1 rounded-full">Filter</button>
+</div>
+<!-- SVG Chart Mockup -->
+<div class="h-48 w-full relative">
+<svg class="w-full h-full overflow-visible" viewbox="0 0 400 150">
+<!-- Grid Lines -->
+<line class="text-slate-200 dark:text-white/5" stroke="currentColor" stroke-width="1" x1="0" x2="400" y1="150" y2="150"></line>
+<line class="text-slate-200 dark:text-white/5" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="400" y1="100" y2="100"></line>
+<line class="text-slate-200 dark:text-white/5" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="400" y1="50" y2="50"></line>
+<line class="text-slate-200 dark:text-white/5" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="400" y1="0" y2="0"></line>
+<!-- Gradient Definition -->
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#7f0df2" stop-opacity="0.4"></stop>
+<stop offset="100%" stop-color="#7f0df2" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Area Path -->
+<path d="M0,120 Q40,100 80,110 T160,60 T240,90 T320,40 T400,80 V150 H0 Z" fill="url(#chartGradient)"></path>
+<!-- Line Path -->
+<path d="M0,120 Q40,100 80,110 T160,60 T240,90 T320,40 T400,80" fill="none" stroke="#9f4dff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+<!-- Data Points -->
+<circle class="fill-surface-light dark:fill-surface-dark stroke-primary" cx="80" cy="110" r="4" stroke-width="2"></circle>
+<circle class="fill-surface-light dark:fill-surface-dark stroke-primary" cx="160" cy="60" r="4" stroke-width="2"></circle>
+<circle class="fill-surface-light dark:fill-surface-dark stroke-primary" cx="240" cy="90" r="4" stroke-width="2"></circle>
+<circle class="fill-primary stroke-white" cx="320" cy="40" r="6" stroke-width="2"></circle>
+<!-- Tooltip Mockup -->
+<g transform="translate(280, 10)">
+<rect class="fill-slate-800 dark:fill-white" height="26" rx="6" width="80" x="0" y="0"></rect>
+<text class="fill-white dark:fill-slate-900 text-xs font-bold" text-anchor="middle" x="40" y="18">₹2,450</text>
+</g>
+</svg>
+</div>
+<div class="flex justify-between mt-4 text-xs font-medium text-slate-400 dark:text-text-secondary px-2">
+<span>Mon</span>
+<span>Tue</span>
+<span>Wed</span>
+<span>Thu</span>
+<span>Fri</span>
+<span>Sat</span>
+<span>Sun</span>
+</div>
+</div>
+</section>
+<!-- Programmable Categories -->
+<section class="mt-8 px-6">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Programmable Limits</h3>
+<a class="text-sm text-primary hover:text-primary-light font-medium" href="#">See All</a>
+</div>
+<div class="flex gap-4 overflow-x-auto pb-4 snap-x"><div class="min-w-[160px] snap-center bg-gradient-to-br from-primary/20 to-primary/5 dark:bg-surface-dark p-4 rounded-xl border border-primary/30">
+<div class="h-10 w-10 rounded-full bg-primary/20 text-primary flex items-center justify-center mb-3">
+<span class="material-symbols-outlined">trending_down</span>
+</div>
+<p class="text-sm font-bold text-primary dark:text-primary-light">Volatility Down</p>
+<p class="text-[11px] text-slate-600 dark:text-text-secondary mt-1 leading-tight">Credit Perk Unlocked!</p>
+<button class="mt-3 w-full py-1.5 bg-primary text-white text-[10px] font-bold rounded-full shadow-lg shadow-primary/20 hover:scale-105 transition-transform">
+    Unlock 0.5% rate cut
+  </button>
+</div>
+<!-- Card 1 -->
+<div class="min-w-[160px] snap-center bg-primary/5 dark:bg-surface-dark p-4 rounded-xl border border-primary/10">
+<div class="h-10 w-10 rounded-full bg-orange-500/20 text-orange-500 flex items-center justify-center mb-3">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<p class="text-sm font-medium text-slate-500 dark:text-text-secondary">Food &amp; Dining</p>
+<p class="text-lg font-bold text-slate-900 dark:text-white mt-1">₹4,200</p>
+<div class="w-full bg-slate-200 dark:bg-white/10 h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-orange-500 h-full rounded-full" style="width: 70%"></div>
+</div>
+<p class="text-[10px] text-slate-400 mt-2 text-right">70% used</p>
+</div>
+<!-- Card 2 -->
+<div class="min-w-[160px] snap-center bg-primary/5 dark:bg-surface-dark p-4 rounded-xl border border-primary/10">
+<div class="h-10 w-10 rounded-full bg-blue-500/20 text-blue-500 flex items-center justify-center mb-3">
+<span class="material-symbols-outlined">directions_car</span>
+</div>
+<p class="text-sm font-medium text-slate-500 dark:text-text-secondary">Travel</p>
+<p class="text-lg font-bold text-slate-900 dark:text-white mt-1">₹1,850</p>
+<div class="w-full bg-slate-200 dark:bg-white/10 h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-blue-500 h-full rounded-full" style="width: 45%"></div>
+</div>
+<p class="text-[10px] text-slate-400 mt-2 text-right">45% used</p>
+</div>
+<!-- Card 3 -->
+<div class="min-w-[160px] snap-center bg-primary/5 dark:bg-surface-dark p-4 rounded-xl border border-primary/10">
+<div class="h-10 w-10 rounded-full bg-purple-500/20 text-purple-500 flex items-center justify-center mb-3">
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+<p class="text-sm font-medium text-slate-500 dark:text-text-secondary">Shopping</p>
+<p class="text-lg font-bold text-slate-900 dark:text-white mt-1">₹6,400</p>
+<div class="w-full bg-slate-200 dark:bg-white/10 h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-purple-500 h-full rounded-full" style="width: 85%"></div>
+</div>
+<p class="text-[10px] text-slate-400 mt-2 text-right">85% used</p>
+</div>
+</div>
+</section>
+<!-- Anomaly Detection Card -->
+<section class="mt-4 px-6 pb-6">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Security Alerts</h3>
+<div class="relative overflow-hidden rounded-xl bg-surface-light dark:bg-surface-dark shadow-md border border-red-500/30">
+<!-- Background decorative element -->
+<div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-red-500/10 rounded-full blur-xl"></div>
+<div class="flex flex-col sm:flex-row">
+<div class="sm:w-1/3 h-40 sm:h-auto bg-cover bg-center relative" data-alt="Abstract cyber security network visualization in dark purple and red tones" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD9izFTljJQpwqxZ3b5dd7p9p6ez8-cI5euoJhZSTIIzmma2AJWMjppeIfQMMgUXhqwuNipGnCqdwwLYDQBndsQPaqAFiz4468dIf0o2OCIXAYvsHPVVWcabjWNtx5jPDTT9pB0nt9rnbTFi4qTfelbfQ0DuptZAXiqnif1TZWNSoEhYhCLRpJ2K6S_u2OOOqyIDvLE8ZGRcnjxXEnQ9UxLlq2YcIrHhRvhnBIidfq43RGho3aIKFlJFP8CctYynD5V_qU8tWFh4Q');">
+<div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-surface-light dark:from-surface-dark to-transparent"></div>
+<div class="absolute top-4 left-4 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                            High Priority
+                        </div>
+</div>
+<div class="p-5 sm:w-2/3 flex flex-col justify-center relative z-10">
+<h4 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Anomaly Detected</h4>
+<p class="text-sm text-slate-500 dark:text-text-secondary mb-4 leading-relaxed">
+                            Unusual transaction volume detected on Saturday at 2:30 AM. This deviates from your programmed e-Rupee rules.
+                        </p>
+<div class="flex gap-3">
+<button class="flex-1 bg-red-500 hover:bg-red-600 text-white text-sm font-semibold py-2 px-4 rounded-full transition-colors shadow-lg shadow-red-500/20">
+                                Block
+                            </button>
+<button class="flex-1 bg-transparent border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-300 text-sm font-semibold py-2 px-4 rounded-full hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">
+                                Review
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation -->
+<nav class="sticky bottom-0 z-50 border-t border-slate-200 dark:border-surface-dark/50 bg-surface-light dark:bg-surface-dark px-4 pb-safe pt-2">
+<div class="flex justify-between items-center max-w-md mx-auto">
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 dark:text-text-secondary hover:text-primary transition-colors py-2" href="#">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 dark:text-text-secondary hover:text-primary transition-colors py-2" href="#">
+<span class="material-symbols-outlined text-[24px]">account_balance_wallet</span>
+<span class="text-[10px] font-medium">Wallets</span>
+</a>
+<!-- Active Tab -->
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-primary dark:text-primary-light py-2 relative" href="#">
+<div class="absolute -top-2 w-12 h-1 bg-primary rounded-b-full shadow-[0_0_10px_rgba(127,13,242,0.5)]"></div>
+<span class="material-symbols-outlined text-[24px] fill-current">bar_chart</span>
+<span class="text-[10px] font-bold">Insights</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 dark:text-text-secondary hover:text-primary transition-colors py-2" href="#">
+<span class="material-symbols-outlined text-[24px]">rule_settings</span>
+<span class="text-[10px] font-medium">Rules</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 dark:text-text-secondary hover:text-primary transition-colors py-2" href="#">
+<span class="material-symbols-outlined text-[24px]">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>

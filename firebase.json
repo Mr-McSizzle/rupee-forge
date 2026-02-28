@@ -1,0 +1,35 @@
+{
+    "hosting": {
+        "public": "frontend/build/web",
+        "ignore": [
+            "firebase.json",
+            "**/.*",
+            "**/node_modules/**"
+        ],
+        "rewrites": [
+            {
+                "source": "**",
+                "destination": "/index.html"
+            }
+        ],
+        "headers": [
+            {
+                "source": "**",
+                "headers": [
+                    {
+                        "key": "Cache-Control",
+                        "value": "no-cache, no-store, must-revalidate"
+                    },
+                    {
+                        "key": "Strict-Transport-Security",
+                        "value": "max-age=31536000"
+                    },
+                    {
+                        "key": "X-Frame-Options",
+                        "value": "DENY"
+                    }
+                ]
+            }
+        ]
+    }
+}

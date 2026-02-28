@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  rupeeforge-api:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: rupeeforge_fastapi_core
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://rupee_forge_user:secure_password_mock@postgres_db:5432/rupeeforge
+      - JWT_SECRET=production_jwt_strong_key_mock
+      - RUPEE_AES_KEY=rupeeforge_aes_256_symmetric_key_mock_base64
+    depends_on:
+      postgres_db:
+        condition: service_healthy
+    networks:
+      - backend_network
+    restart: always
+
+  postgres_db:
+    image: postgres:15-alpine
+    container_name: rupeeforge_postgres_primary
+    environment:
+      - POSTGRES_USER=rupee_forge_user
+      - POSTGRES_PASSWORD=secure_password_mock
+      - POSTGRES_DB=rupeeforge
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rupee_forge_user -d rupeeforge"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - backend_network
+    restart: on-failure
+
+networks:
+  backend_network:
+    driver: bridge
+
+volumes:
+  pgdata:

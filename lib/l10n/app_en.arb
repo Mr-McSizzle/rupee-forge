@@ -1,0 +1,12 @@
+{
+  "appTitle": "RupeeForge",
+  "@appTitle": {
+    "description": "The title of the application"
+  },
+  "loginTitle": "Login to RupeeForge",
+  "aadhaarPlaceholder": "Aadhaar Number",
+  "sendOtp": "Send OTP",
+  "verifyOtp": "Verify OTP",
+  "otpPlaceholder": "Enter OTP",
+  "dashboardTitle": "Dashboard"
+}

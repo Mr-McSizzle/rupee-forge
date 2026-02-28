@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RupeeForge - Rules Profile</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7f0df2",
+                        "primary-dark": "#5e0ab5",
+                        "primary-light": "#9f4df5",
+                        "background-light": "#f7f5f8",
+                        "background-dark": "#191022",
+                        "surface-dark": "#261834",
+                        "surface-light": "#ffffff",
+                        "text-main-dark": "#eecffc",
+                        "text-muted-dark": "#ad90cb",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #191022;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #362249;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7f0df2;
+        }
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #7f0df2;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #7f0df2;
+        }
+        
+        /* JSON-like styling lines */
+        .code-line {
+            position: relative;
+            padding-left: 20px;
+        }
+        .code-line::before {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background-color: #362249;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased overflow-x-hidden">
+<div class="relative flex h-full min-h-screen w-full flex-col mx-auto max-w-md bg-background-light dark:bg-background-dark shadow-2xl overflow-hidden">
+<!-- Header -->
+<div class="flex items-center p-4 pt-6 pb-2 justify-between bg-background-light dark:bg-background-dark sticky top-0 z-20">
+<div class="text-slate-900 dark:text-text-main-dark flex size-12 shrink-0 items-center cursor-pointer hover:bg-surface-dark/50 rounded-full justify-center transition-colors">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Smart Contract #7</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="flex items-center justify-center rounded-full size-12 text-slate-900 dark:text-text-main-dark hover:bg-surface-dark/50 transition-colors">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+</button>
+</div>
+</div>
+<!-- Profile / Hero Section -->
+<div class="flex flex-col p-6 items-center w-full">
+<div class="relative group cursor-pointer">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary to-primary-light rounded-full blur opacity-25 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
+<div class="relative bg-center bg-no-repeat bg-cover rounded-full size-32 border-4 border-background-light dark:border-background-dark shadow-xl" data-alt="3D abstract purple blockchain node graphic" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCG7OPoKGPT1GspraQZ_o6XmVYIOXNZw-UUiNAn0-TZQBQoy9-FWJTqbYXse5dEu8i_ZA03CnSfJi1SeBRX6yq3iv46FRJxBhL3sGKHIqNDQJ4oaKOvWnEFCTBXzAkHG3r2f1f-Gy9F7weVk1sXd0sAKDc_S1lWWCRlAukd6BUgE0eRq74Z1tY1cVf2gPV2OmWlkZb5gpACuaYoZuJM-7-l65-vzng62YCtMuaT7-ReJ3y2OGjxsJYGH16wyMgwhGmgfl8UlYm68w");'>
+</div>
+<div class="absolute bottom-1 right-1 bg-primary text-white rounded-full p-1.5 border-4 border-background-light dark:border-background-dark flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center mt-4">
+<div class="flex items-center gap-2">
+<h1 class="text-slate-900 dark:text-white text-2xl font-bold leading-tight">Groceries &amp; Fuel</h1>
+<span class="material-symbols-outlined text-primary text-[20px]">verified</span>
+</div>
+<p class="text-slate-500 dark:text-text-muted-dark text-sm font-medium mt-1">ID: e-Rupee-8X92 • Programmable</p>
+<div class="mt-4 flex gap-3">
+<div class="px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-wide uppercase">
+                        Active
+                    </div>
+<div class="px-4 py-1.5 rounded-full bg-surface-dark border border-surface-dark text-text-muted-dark text-xs font-bold tracking-wide uppercase">
+                        v2.4
+                    </div>
+</div>
+</div>
+</div>
+<!-- Scrollable Content Area -->
+<div class="flex-1 overflow-y-auto pb-24 px-4 space-y-6">
+<!-- Logic Block 1 -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between px-1">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold">Spending Constraints</h3>
+<span class="text-xs font-mono text-primary bg-primary/10 px-2 py-0.5 rounded">JSON: BLOCK_A</span>
+</div>
+<div class="flex flex-col bg-white dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm border border-slate-200 dark:border-[#362249]">
+<!-- Item 1: Expiration -->
+<div class="flex items-center gap-4 p-4 border-b border-slate-100 dark:border-[#362249]/50">
+<div class="flex items-center justify-center rounded-lg bg-primary/10 dark:bg-[#362249] shrink-0 size-10 text-primary dark:text-text-main-dark">
+<span class="material-symbols-outlined">calendar_today</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-slate-900 dark:text-white text-base font-semibold truncate">Expiration Date</p>
+<p class="text-slate-500 dark:text-text-muted-dark text-xs truncate">Auto-revoke on Dec 31, 2024</p>
+</div>
+<div class="shrink-0">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-[#362249] peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Item 2: Merchant Category -->
+<div class="flex items-center gap-4 p-4 border-b border-slate-100 dark:border-[#362249]/50">
+<div class="flex items-center justify-center rounded-lg bg-primary/10 dark:bg-[#362249] shrink-0 size-10 text-primary dark:text-text-main-dark">
+<span class="material-symbols-outlined">storefront</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-slate-900 dark:text-white text-base font-semibold truncate">Merchant Category</p>
+<p class="text-slate-500 dark:text-text-muted-dark text-xs truncate">Allowed: [5411, 5542]</p>
+</div>
+<div class="shrink-0">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-[#362249] peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Item 3: Geo-Fencing (Slider) -->
+<div class="flex flex-col gap-3 p-4">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center rounded-lg bg-primary/10 dark:bg-[#362249] shrink-0 size-10 text-primary dark:text-text-main-dark">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center">
+<p class="text-slate-900 dark:text-white text-base font-semibold truncate">Geo-Fencing Radius</p>
+<span class="text-primary font-bold text-sm">5 km</span>
+</div>
+<p class="text-slate-500 dark:text-text-muted-dark text-xs truncate">Restrict usage to registered home address</p>
+</div>
+</div>
+<div class="pl-14 pr-2">
+<input class="w-full h-2 bg-slate-200 dark:bg-[#362249] rounded-lg appearance-none cursor-pointer accent-primary" max="100" min="1" type="range" value="5"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Logic Block 2 -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between px-1">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold">Transaction Limits</h3>
+<span class="text-xs font-mono text-primary bg-primary/10 px-2 py-0.5 rounded">JSON: BLOCK_B</span>
+</div>
+<div class="flex flex-col bg-white dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm border border-slate-200 dark:border-[#362249]">
+<!-- Item 1: Max Transaction -->
+<div class="flex flex-col gap-3 p-4 border-b border-slate-100 dark:border-[#362249]/50">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center rounded-lg bg-primary/10 dark:bg-[#362249] shrink-0 size-10 text-primary dark:text-text-main-dark">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center">
+<p class="text-slate-900 dark:text-white text-base font-semibold truncate">Max Per Transaction</p>
+<span class="text-primary font-bold text-sm">₹ 2,000</span>
+</div>
+</div>
+<div class="shrink-0">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-[#362249] peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<div class="pl-14 pr-2">
+<input class="w-full h-2 bg-slate-200 dark:bg-[#362249] rounded-lg appearance-none cursor-pointer accent-primary" max="10000" min="100" type="range" value="2000"/>
+</div>
+</div>
+<!-- Item 2: Velocity Check -->
+<div class="flex items-center gap-4 p-4">
+<div class="flex items-center justify-center rounded-lg bg-slate-100 dark:bg-[#362249]/40 shrink-0 size-10 text-slate-400 dark:text-text-muted-dark">
+<span class="material-symbols-outlined">speed</span>
+</div>
+<div class="flex-1 min-w-0 opacity-60">
+<p class="text-slate-900 dark:text-white text-base font-semibold truncate">Velocity Check</p>
+<p class="text-slate-500 dark:text-text-muted-dark text-xs truncate">Max 5 txns / hour</p>
+</div>
+<div class="shrink-0">
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-[#362249] peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</div>
+</div>
+<!-- Developer Mode Code Snippet -->
+<div class="mt-4 p-4 rounded-xl bg-[#0f0914] border border-[#362249] font-mono text-xs overflow-hidden">
+<div class="flex justify-between items-center mb-2 border-b border-[#362249] pb-2">
+<span class="text-primary font-bold">RAW JSON PREVIEW</span>
+<span class="material-symbols-outlined text-text-muted-dark text-[16px]">content_copy</span>
+</div>
+<div class="code-line text-text-muted-dark">
+<span class="text-primary">"rule_id"</span>: <span class="text-[#a5f3fc]">"RF-8X92"</span>,
+                </div>
+<div class="code-line text-text-muted-dark">
+<span class="text-primary">"constraints"</span>: {
+                </div>
+<div class="code-line ml-4 text-text-muted-dark">
+<span class="text-primary">"geo_fence"</span>: <span class="text-[#fca5a5]">true</span>,
+                </div>
+<div class="code-line ml-4 text-text-muted-dark">
+<span class="text-primary">"radius_km"</span>: <span class="text-[#fca5a5]">5.0</span>,
+                </div>
+<div class="code-line ml-4 text-text-muted-dark">
+<span class="text-primary">"mcc_whitelist"</span>: [<span class="text-[#a5f3fc]">"5411"</span>, <span class="text-[#a5f3fc]">"5542"</span>]
+                </div>
+<div class="code-line text-text-muted-dark">
+                    }
+                </div>
+</div>
+</div>
+<!-- Bottom Navbar -->
+<div class="absolute bottom-0 w-full z-30 border-t border-[#362249] bg-surface-dark px-4 pb-6 pt-2">
+<div class="flex gap-2 justify-between">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-text-muted-dark hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<p class="text-xs font-medium leading-normal tracking-[0.015em]">Home</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 rounded-full text-white" href="#">
+<span class="material-symbols-outlined text-[24px] text-primary">gavel</span>
+<p class="text-primary text-xs font-bold leading-normal tracking-[0.015em]">Rules</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-text-muted-dark hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">account_balance_wallet</span>
+<p class="text-xs font-medium leading-normal tracking-[0.015em]">Wallet</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-text-muted-dark hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">person</span>
+<p class="text-xs font-medium leading-normal tracking-[0.015em]">Profile</p>
+</a>
+</div>
+</div>
+</div>
+</body></html>

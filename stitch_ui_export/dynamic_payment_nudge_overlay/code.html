@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RupeeForge - Smart Router</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7f0df2",
+                        "background-light": "#f7f5f8",
+                        "background-dark": "#0f0816",
+                        "neon-purple": "#b055ff",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    backgroundImage: {
+                        'nebula': 'radial-gradient(circle at 50% 50%, rgba(127, 13, 242, 0.15) 0%, rgba(15, 8, 22, 0) 70%)',
+                        'glass-gradient': 'linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%)',
+                        'card-shine': 'linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.05) 25%, transparent 30%)',
+                        'btn-gradient': 'linear-gradient(135deg, #7f0df2 0%, #a855f7 50%, #7f0df2 100%)',
+                    },
+                    boxShadow: {
+                        'glass-edge': 'inset 1px 1px 0 rgba(255, 255, 255, 0.1), inset -1px -1px 0 rgba(0, 0, 0, 0.3)',
+                        'neon-glow': '0 0 20px rgba(127, 13, 242, 0.4), 0 0 40px rgba(127, 13, 242, 0.2)',
+                        '3d-float': '0 20px 40px -10px rgba(0,0,0,0.6)',
+                        'btn-push': '0 10px 20px -5px rgba(127, 13, 242, 0.6), inset 0 2px 4px rgba(255,255,255,0.3), inset 0 -4px 4px rgba(0,0,0,0.2)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                        'drift': 'drift 20s linear infinite',
+                        'flicker': 'flicker 4s infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-15px) rotate(2deg)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 0.6, transform: 'scale(1)' },
+                            '50%': { opacity: 1, transform: 'scale(1.05)' },
+                        },
+                        drift: {
+                            '0%': { backgroundPosition: '0% 0%' },
+                            '100%': { backgroundPosition: '100% 100%' },
+                        },
+                        flicker: {
+                            '0%, 100%': { opacity: 1 },
+                            '5%, 10%': { opacity: 0.8 },
+                            '15%': { opacity: 1 },
+                            '50%': { opacity: 0.9 },
+                            '55%': { opacity: 1 },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .preserve-3d {
+            transform-style: preserve-3d;
+        }
+        .glass-slab {
+            background: rgba(20, 10, 30, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 
+                0 0 0 1px rgba(0,0,0,0.2),
+                inset 0 0 40px rgba(127, 13, 242, 0.05);
+        }
+        .glass-card {
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }.particles {
+            background-image: 
+                radial-gradient(1px 1px at 20% 30%, rgba(255, 255, 255, 0.7) 50%, transparent 100%),
+                radial-gradient(1px 1px at 40% 70%, rgba(255, 255, 255, 0.6) 50%, transparent 100%),
+                radial-gradient(1px 1px at 60% 20%, rgba(255, 255, 255, 0.8) 50%, transparent 100%),
+                radial-gradient(2px 2px at 80% 60%, rgba(176, 85, 255, 0.6) 50%, transparent 100%),
+                radial-gradient(2px 2px at 10% 80%, rgba(127, 13, 242, 0.5) 50%, transparent 100%);
+            background-size: 120% 120%;
+        }.router-node {
+            transform-style: preserve-3d;
+            position: relative;
+        }
+        .router-face {
+            backface-visibility: visible;
+            position: absolute;
+            background: rgba(127, 13, 242, 0.15);
+            border: 1px solid rgba(176, 85, 255, 0.4);
+            box-shadow: 0 0 15px rgba(127, 13, 242, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display antialiased h-screen overflow-hidden relative text-slate-100">
+<div class="fixed inset-0 z-0 bg-[#0f0816] overflow-hidden">
+<div class="absolute -top-[20%] -left-[20%] w-[140%] h-[80%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/30 via-transparent to-transparent blur-[100px] animate-pulse-glow"></div>
+<div class="absolute top-[40%] -right-[30%] w-[100%] h-[100%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-neon-purple/20 via-transparent to-transparent blur-[80px] animate-pulse-glow" style="animation-delay: 1.5s;"></div>
+<div class="absolute inset-0 particles opacity-60 animate-drift"></div>
+<div class="absolute bottom-0 w-full h-[50vh] bg-[linear-gradient(to_bottom,transparent_0%,rgba(127,13,242,0.05)_100%)] transform perspective-[500px] rotate-x-60 scale-150 origin-bottom pointer-events-none">
+<div class="w-full h-full" style="background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 40px 40px;"></div>
+</div>
+</div>
+<div class="relative z-10 w-full h-full flex flex-col items-center justify-end perspective-1000">
+<div class="absolute top-[12%] flex items-center justify-center pointer-events-none">
+<div class="w-32 h-32 relative animate-float preserve-3d">
+<div class="absolute inset-0 rounded-full bg-primary/20 blur-xl animate-pulse-glow"></div>
+<div class="w-full h-full relative animate-spin-slow preserve-3d">
+<svg class="w-full h-full drop-shadow-[0_0_15px_rgba(176,85,255,0.6)]" viewBox="0 0 100 100">
+<defs>
+<linearGradient id="metal" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#e0e0e0" stop-opacity="0.9"></stop>
+<stop offset="50%" stop-color="#7f0df2" stop-opacity="0.6"></stop>
+<stop offset="100%" stop-color="#1a1a1a" stop-opacity="0.8"></stop>
+</linearGradient>
+</defs>
+<path class="opacity-80" d="M50 5 L90 25 L90 75 L50 95 L10 75 L10 25 Z" fill="url(#metal)" stroke="rgba(255,255,255,0.5)" stroke-width="0.5"></path>
+<circle class="animate-pulse" cx="50" cy="50" fill="#fff" filter="drop-shadow(0 0 5px #fff)" r="15"></circle>
+<path d="M50 25 L75 37.5 L75 62.5 L50 75 L25 62.5 L25 37.5 Z" fill="none" stroke="#b055ff" stroke-width="1"></path>
+</svg>
+</div>
+</div>
+</div>
+<div class="w-full glass-slab rounded-t-[2.5rem] p-8 pb-12 shadow-glass-edge flex flex-col items-center relative overflow-hidden backdrop-blur-xl animate-[slideUp_0.6s_cubic-bezier(0.16,1,0.3,1)]">
+<div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/50 to-transparent"></div>
+<div class="relative z-10 w-full flex flex-col items-center text-center mt-6">
+<h2 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-br from-white via-white to-purple-200 mb-2 tracking-tight drop-shadow-md">
+                    Smart Router
+                </h2>
+<div class="flex items-center gap-2 mb-8">
+<span class="text-indigo-200/70 text-sm font-medium">Auto-optimize payment channels</span>
+</div>
+<div class="w-full space-y-4 mb-8 perspective-1000">
+<div class="glass-card rounded-2xl p-4 flex items-center gap-4 relative group hover:scale-[1.02] transition-transform duration-300">
+<div class="absolute inset-0 bg-card-shine opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+<div class="w-12 h-12 rounded-xl bg-primary/20 border border-primary/30 flex items-center justify-center shadow-[0_0_15px_rgba(127,13,242,0.3)]">
+<span class="material-symbols-outlined text-neon-purple text-2xl">bolt</span>
+</div>
+<div class="text-left flex-1">
+<p class="text-white text-base font-bold tracking-wide">Save 1.5% More</p>
+<p class="text-indigo-200/60 text-xs font-medium">Instant utility cashback</p>
+</div>
+<div class="w-1 h-8 bg-gradient-to-b from-transparent via-primary/50 to-transparent rounded-full"></div>
+</div>
+<div class="glass-card rounded-2xl p-4 flex items-center gap-4 relative group hover:scale-[1.02] transition-transform duration-300" style="animation-delay: 0.1s;">
+<div class="absolute inset-0 bg-card-shine opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+<div class="w-12 h-12 rounded-xl bg-primary/20 border border-primary/30 flex items-center justify-center shadow-[0_0_15px_rgba(127,13,242,0.3)]">
+<span class="material-symbols-outlined text-neon-purple text-2xl">speed</span>
+</div>
+<div class="text-left flex-1">
+<p class="text-white text-base font-bold tracking-wide">Zero Latency</p>
+<p class="text-indigo-200/60 text-xs font-medium">High-frequency trading speeds</p>
+</div>
+<div class="w-1 h-8 bg-gradient-to-b from-transparent via-primary/50 to-transparent rounded-full"></div>
+</div>
+</div>
+<div class="mb-8 relative group cursor-default">
+<div class="absolute -inset-1 bg-primary/40 rounded-lg blur opacity-40 group-hover:opacity-75 transition duration-200 animate-flicker"></div>
+<div class="relative px-4 py-2 bg-black/40 backdrop-blur-md rounded-lg border border-primary/40 flex items-center gap-2 shadow-[0_0_10px_rgba(127,13,242,0.2)]">
+<div class="w-2 h-2 rounded-full bg-green-400 shadow-[0_0_5px_#4ade80] animate-pulse"></div>
+<span class="text-[10px] uppercase tracking-[0.15em] font-bold text-primary text-shadow-sm">Offline NFC Ready</span>
+<span class="material-symbols-outlined text-primary/80 text-sm">wifi_tethering_off</span>
+</div>
+</div>
+<div class="w-full flex flex-col gap-4">
+<button class="relative w-full py-4 rounded-xl font-bold text-lg text-white shadow-btn-push overflow-hidden group active:scale-[0.98] transition-all transform hover:-translate-y-1">
+<div class="absolute inset-0 bg-btn-gradient"></div>
+<div class="absolute inset-0 opacity-0 group-hover:opacity-20 bg-white transition-opacity duration-300"></div>
+<div class="relative flex items-center justify-center gap-2 z-10">
+                            Enable Smart Router 
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</div>
+</button>
+<button class="w-full py-3 text-indigo-300/50 hover:text-white text-sm font-medium transition-colors hover:bg-white/5 rounded-lg">
+                        Dismiss for now
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<style>
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(100%) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .text-shadow-sm {
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+        }
+    </style>
+
+</body></html>

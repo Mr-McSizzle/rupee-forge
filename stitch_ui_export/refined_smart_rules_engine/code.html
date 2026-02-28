@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RupeeForge - 3D Rules Control</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7f0df2",
+                        "primary-hover": "#6a0bc9",
+                        "background-light": "#f7f5f8",
+                        "background-dark": "#0d0814", 
+                        "surface-dark": "#170e21",
+                        "surface-glass": "rgba(23, 14, 33, 0.6)",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "mono": ["Space Mono", "monospace"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "9999px",
+                        "lg": "1.5rem",
+                        "xl": "2rem",
+                        "2xl": "2.5rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        "neon": "0 0 10px rgba(127, 13, 242, 0.5), 0 0 20px rgba(127, 13, 242, 0.3)",
+                        "glass": "0 8px 32px 0 rgba(0, 0, 0, 0.37)",
+                        "inner-glow": "inset 0 0 20px rgba(127, 13, 242, 0.1)",
+                    },
+                    backgroundImage: {
+                        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
+                        "glass-gradient": "linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for code block look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(140, 31, 249, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #2d1b3e;
+            transition: .4s;
+            border-radius: 34px;
+            border: 1px solid #4d2f6a;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 2px;
+            bottom: 2px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        input:checked + .slider {
+            background-color: #8c1ff9;
+            border-color: #8c1ff9;
+            box-shadow: 0 0 10px rgba(140, 31, 249, 0.4);
+        }
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+
+        /* 3D tilt effect base */
+        .perspective-container {
+            perspective: 1000px;
+        }
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease;
+        }
+        .tilt-card:hover {
+            transform: translateZ(10px) rotateX(2deg);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen flex flex-col overflow-x-hidden antialiased selection:bg-primary selection:text-white">
+<!-- Ambient Background Glows -->
+<div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+<div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary/20 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-blue-600/10 rounded-full blur-[120px]"></div>
+</div>
+<!-- Header -->
+<header class="relative z-20 flex items-center justify-between px-6 py-5 bg-background-dark/80 backdrop-blur-md sticky top-0 border-b border-white/5">
+<button class="text-white/70 hover:text-white transition-colors rounded-full p-2 hover:bg-white/5">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<div class="text-center">
+<h2 class="text-lg font-bold tracking-tight text-white">Rule Engine</h2>
+<p class="text-xs text-primary font-medium tracking-wide uppercase opacity-80">v2.4.0-beta</p>
+</div>
+<button class="text-white/70 hover:text-white transition-colors rounded-full p-2 hover:bg-white/5 relative">
+<span class="material-symbols-outlined text-2xl">settings</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="relative z-10 flex-1 flex flex-col px-4 pt-6 pb-24 perspective-container space-y-6">
+<!-- Hero Status Card -->
+<div class="tilt-card glass-panel bg-glass-gradient rounded-2xl p-6 border border-white/10 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-40 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary rotate-12">deployed_code</span>
+</div>
+<div class="relative z-10">
+<div class="flex items-center space-x-3 mb-4">
+<div class="h-10 w-10 rounded-xl bg-primary/20 flex items-center justify-center border border-primary/30 shadow-neon">
+<span class="material-symbols-outlined text-primary">token</span>
+</div>
+<div>
+<h1 class="text-xl font-bold text-white leading-tight">Smart Contract</h1>
+<p class="text-sm text-slate-400 font-mono">0x4F...8a2B</p>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-400">Status</span>
+<span class="text-green-400 font-mono flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                            Active
+                        </span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-400">Gas Efficiency</span>
+<div class="w-24 h-2 bg-surface-dark rounded-full overflow-hidden">
+<div class="h-full w-[85%] bg-gradient-to-r from-primary to-blue-500 rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Programmable Rules Section -->
+<div class="space-y-4">
+<div class="flex items-center justify-between px-2">
+<h3 class="text-white text-lg font-bold">Logic Blocks</h3>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-mono text-primary uppercase font-bold tracking-tighter">View JSON</span>
+<label class="switch scale-75">
+<input type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+</div>
+<!-- Rule 1: Auto-expire -->
+<div class="tilt-card glass-panel bg-surface-dark/40 rounded-xl p-5 border border-white/5 relative overflow-hidden transition-all duration-300 hover:border-primary/40 hover:shadow-neon">
+<div class="absolute -left-1 top-0 bottom-0 w-1 bg-gradient-to-b from-primary to-transparent opacity-50"></div>
+<div class="flex justify-between items-start gap-4">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-sm">timer</span>
+<span class="text-sm font-mono text-primary font-bold">"expiration_logic"</span>
+</div>
+<h4 class="text-white font-medium mb-1">Auto-expire unused credits</h4>
+<p class="text-xs text-slate-400 leading-relaxed">Automatically revoke token access if wallet remains inactive for &gt; 30 days.</p>
+<!-- Parameter Config -->
+<div class="mt-4 flex items-center gap-2">
+<span class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Duration:</span>
+<div class="flex items-center bg-black/30 rounded px-2 py-1 border border-white/10">
+<span class="text-xs font-mono text-white">30</span>
+<span class="text-[10px] text-slate-500 ml-1">days</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-center justify-between h-full pt-1">
+<label class="switch">
+<input checked="" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+</div>
+</div>
+<!-- Rule 2: Vendor Restriction -->
+<div class="tilt-card glass-panel bg-surface-dark/40 rounded-xl p-5 border border-white/5 relative overflow-hidden transition-all duration-300 hover:border-primary/40 hover:shadow-neon">
+<div class="absolute -left-1 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-500 to-transparent opacity-50"></div>
+<div class="flex justify-between items-start gap-4">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-blue-400 text-sm">storefront</span>
+<span class="text-sm font-mono text-blue-400 font-bold">"vendor_whitelist"</span>
+</div>
+<h4 class="text-white font-medium mb-1">Registered Vendors Only</h4>
+<p class="text-xs text-slate-400 leading-relaxed">Restrict transactions to pre-approved merchant IDs on the RupeeForge network.</p>
+<!-- Parameter Config -->
+<div class="mt-4 flex items-center gap-2">
+<span class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">List Source:</span>
+<div class="flex items-center bg-black/30 rounded px-2 py-1 border border-white/10">
+<span class="text-xs font-mono text-blue-300">db_merchants_v2</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-center justify-between h-full pt-1">
+<label class="switch">
+<input type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+</div>
+</div>
+<!-- Rule 3: Geofencing -->
+<div class="tilt-card glass-panel bg-surface-dark/40 rounded-xl p-5 border border-white/5 relative overflow-hidden transition-all duration-300 hover:border-primary/40 hover:shadow-neon">
+<div class="absolute -left-1 top-0 bottom-0 w-1 bg-gradient-to-b from-pink-500 to-transparent opacity-50"></div>
+<div class="flex justify-between items-start gap-4">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-pink-400 text-sm">location_on</span>
+<span class="text-sm font-mono text-pink-400 font-bold">"geo_fencing"</span>
+</div>
+<h4 class="text-white font-medium mb-1">Local Transaction Lock</h4>
+<p class="text-xs text-slate-400 leading-relaxed">Transactions are only valid within a 5km radius of the issuance point.</p>
+<!-- Parameter Config -->
+<div class="mt-4 flex items-center gap-2 w-full">
+<div class="h-8 w-full bg-black/30 rounded relative overflow-hidden border border-white/10" data-alt="Abstract map showing geofence zone">
+<img alt="Map View" class="w-full h-full object-cover opacity-50 grayscale hover:grayscale-0 transition-all duration-500" data-location="City Map" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDl8cjt2G_keWHcAwbaublAFRxFgOXSsVSw6hni4SuYgg0-XmOrJyQT4BO9PczW8F-rbi9ssu8z7xtU-EUhEtunMIXWgPa-RN3et4vfotZy8CTuLoDnY3JPGCAgWyzRJ6YsrXEzYPcCe5wqPHXn5OQFdeDZjGsTPlfWCu2DX1AZ9AWaLQEZZn_0BaTG4h7rA2xiE2PgexeK1r2mEkRXWpWM1lygzB0IgrOjBfHbeFhF-ppL6m231VGuHX2IxrLjnebMNP33rQzq7w"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="text-[10px] font-mono bg-black/60 px-2 py-0.5 rounded text-white border border-white/10">5km Radius</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-center justify-between h-full pt-1">
+<label class="switch">
+<input checked="" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+</div>
+</div>
+<!-- Rule 4: P2P -->
+<div class="tilt-card glass-panel bg-surface-dark/40 rounded-xl p-5 border border-white/5 relative overflow-hidden transition-all duration-300 hover:border-primary/40 hover:shadow-neon">
+<div class="absolute -left-1 top-0 bottom-0 w-1 bg-gradient-to-b from-teal-400 to-transparent opacity-50"></div>
+<div class="flex justify-between items-start gap-4">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-teal-400 text-sm">share</span>
+<span class="text-sm font-mono text-teal-400 font-bold">"p2p_transfer"</span>
+</div>
+<h4 class="text-white font-medium mb-1">Peer-to-Peer Transfer</h4>
+<p class="text-xs text-slate-400 leading-relaxed">Allow users to transfer credits directly to other verified wallets.</p>
+</div>
+<div class="flex flex-col items-center justify-between h-full pt-1">
+<label class="switch">
+<input type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+</div>
+</div><!-- Rule 5: Remittance Lock -->
+<div class="tilt-card glass-panel bg-surface-dark/40 rounded-xl p-5 border border-white/5 relative overflow-hidden transition-all duration-300 hover:border-amber-400/40 hover:shadow-[0_0_15px_rgba(251,191,36,0.2)]">
+<div class="absolute -left-1 top-0 bottom-0 w-1 bg-gradient-to-b from-amber-400 to-transparent opacity-50"></div>
+<div class="flex justify-between items-start gap-4">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-amber-400 text-sm">medical_services</span>
+<span class="text-sm font-mono text-amber-400 font-bold">"remittance_lock"</span>
+</div>
+<h4 class="text-white font-medium mb-1">Education &amp; Health Only</h4>
+<p class="text-xs text-slate-400 leading-relaxed">Enforce spending exclusively at verified hospitals and educational institutions.</p>
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="text-[10px] bg-amber-400/10 text-amber-400 px-2 py-0.5 rounded-full border border-amber-400/20">Education</span>
+<span class="text-[10px] bg-green-400/10 text-green-400 px-2 py-0.5 rounded-full border border-green-400/20">Healthcare</span>
+</div>
+</div>
+<div class="flex flex-col items-center justify-between h-full pt-1">
+<label class="switch">
+<input checked="" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+</div>
+</div>
+<!-- Rule 6: Home Radius -->
+<div class="tilt-card glass-panel bg-surface-dark/40 rounded-xl p-5 border border-white/5 relative overflow-hidden transition-all duration-300 hover:border-primary/40 hover:shadow-neon">
+<div class="absolute -left-1 top-0 bottom-0 w-1 bg-gradient-to-b from-primary to-transparent opacity-50"></div>
+<div class="flex justify-between items-start gap-4">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-sm">home_pin</span>
+<span class="text-sm font-mono text-primary font-bold">"home_radius_lock"</span>
+</div>
+<h4 class="text-white font-medium mb-1">Home Geo-Fence</h4>
+<p class="text-xs text-slate-400 leading-relaxed">Lock transactions within a 500m radius of registered home address for security.</p>
+</div>
+<div class="flex flex-col items-center justify-between h-full pt-1">
+<label class="switch">
+<input type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+</div>
+</div>
+<!-- Floating Action Button for Adding Rules -->
+<div class="px-2 pt-2">
+<button class="w-full flex items-center justify-between p-4 rounded-xl bg-primary/10 border border-primary/30 group hover:bg-primary/20 transition-all">
+<div class="flex items-center gap-3">
+<div class="bg-primary p-2 rounded-lg">
+<span class="material-symbols-outlined text-white text-xl">psychology</span>
+</div>
+<div class="text-left">
+<p class="text-xs font-bold text-primary uppercase tracking-wider">AI Recommendation</p>
+<p class="text-sm text-white">Add auto-save from patterns?</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</div><div class="flex justify-center pt-4">
+<button class="flex items-center gap-2 px-6 py-3 rounded-full bg-surface-dark border border-dashed border-white/20 text-slate-400 hover:text-white hover:border-primary/50 hover:bg-primary/5 transition-all group">
+<span class="material-symbols-outlined group-hover:rotate-90 transition-transform">add_circle</span>
+<span class="text-sm font-medium">Inject Logic Block</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 w-full z-50 bg-[#1a1023]/90 backdrop-blur-xl border-t border-[#36214a] pb-6 pt-3 px-6">
+<div class="flex justify-between items-center max-w-lg mx-auto">
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-[#ad8ecc] group-hover:text-primary transition-colors">dashboard</span>
+<span class="text-[10px] font-medium text-[#ad8ecc] group-hover:text-primary transition-colors">Dashboard</span>
+</a>
+<a class="flex flex-col items-center gap-1 group relative" href="#">
+<div class="absolute -top-10 bg-primary/20 w-12 h-12 rounded-full blur-xl"></div>
+<span class="material-symbols-outlined text-white bg-primary rounded-xl p-1 shadow-neon">code_blocks</span>
+<span class="text-[10px] font-bold text-white">Rules</span>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-[#ad8ecc] group-hover:text-primary transition-colors">account_balance_wallet</span>
+<span class="text-[10px] font-medium text-[#ad8ecc] group-hover:text-primary transition-colors">Wallet</span>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-[#ad8ecc] group-hover:text-primary transition-colors">person</span>
+<span class="text-[10px] font-medium text-[#ad8ecc] group-hover:text-primary transition-colors">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>
